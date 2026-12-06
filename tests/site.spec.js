@@ -39,6 +39,40 @@ test("links, fragments, and generated assets resolve", async ({ page, request })
   expect(checks.filter(Boolean)).toEqual([]);
 });
 
+test("mobile benchmarks show readable, proportional bars and commands scroll intact", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  const table = page.getByRole("table", { name: "Median wall time, seconds" });
+  const groups = page.locator(".bar-group");
+  await expect(groups).toHaveCount(3);
+  for (const [column, group] of (await groups.all()).entries()) {
+    await expect(group).toBeVisible();
+    await expect(group.locator(".bar-axis").locator("span").first()).toHaveText("0");
+    const endpoint = parseFloat(await group.locator(".bar-axis").locator("span").last().textContent());
+    const bars = group.locator(".bar-track");
+    await expect(bars).toHaveCount(4);
+    for (const [row, bar] of (await bars.all()).entries()) {
+      const value = await table.getByRole("row").nth(row + 1).getByRole("cell").nth(column).textContent();
+      const label = bar.locator("span").last();
+      await expect(label).toHaveText(value);
+      expect(await label.evaluate((span) => parseFloat(getComputedStyle(span).fontSize))).toBeGreaterThanOrEqual(12);
+      const percent = await bar.locator(".bar-length").evaluate((span) => parseFloat(span.style.width));
+      expect(percent * endpoint / 100).toBeCloseTo(parseFloat(value), 3);
+      const [rendered, track] = await bar.evaluate((item) => [item.firstElementChild.getBoundingClientRect().width, item.clientWidth]);
+      expect(Math.abs(rendered - track * percent / 100)).toBeLessThan(1);
+    }
+  }
+  const command = page.locator(".commands pre").first();
+  expect(await command.evaluate((pre) => getComputedStyle(pre).whiteSpace)).toBe("pre");
+  expect(await command.evaluate((pre) => pre.scrollWidth > pre.clientWidth)).toBe(true);
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Dorn home" })).toBeFocused();
+  await command.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(() => command.evaluate((pre) => pre.scrollLeft)).toBeGreaterThan(0);
+});
+
 for (const [name, width, height, colorScheme] of [
   ["desktop", 1440, 1000, "light"],
   ["mobile", 375, 812, "dark"],
@@ -53,11 +87,14 @@ for (const [name, width, height, colorScheme] of [
     await expect(table.getByRole("row")).toHaveCount(5);
     await expect(table.getByRole("rowheader").first()).toHaveText("Dorn");
     for (const cell of await table.getByRole("cell").all()) await expect(cell).toHaveText(/^\d+\.\d{3} s$/);
-    const chart = page.getByRole("img", { name: /median wall times/ });
+    const chart = page.locator(".chart img");
     await expect(page.getByRole("link", { name: "Open full-size chart" })).toHaveAttribute("href", await chart.getAttribute("src"));
-    await chart.scrollIntoViewIfNeeded();
-    await expect(chart).toHaveJSProperty("complete", true);
-    expect(await chart.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+    await expect(page.getByRole("img", { name: /median wall times/ })).toBeVisible();
+    if (name !== "mobile") {
+      await chart.scrollIntoViewIfNeeded();
+      await expect(chart).toHaveJSProperty("complete", true);
+      expect(await chart.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+    }
     const image = await request.get(await chart.getAttribute("src"));
     const [, widthFromSvg, heightFromSvg] = (await image.text()).match(/\bviewBox="0 0 (\d+) (\d+)"/);
     await expect(chart).toHaveAttribute("width", widthFromSvg);

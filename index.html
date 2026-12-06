@@ -41,7 +41,7 @@
   <body>
     <a class="skip" href="#content">Skip to content</a>
     <header class="wrap top">
-      <a class="brand" href="/" aria-label="Dorn home"><img src="/dorn-mark.svg" width="128" height="128" alt=""></a>
+      <a class="brand" href="/" aria-label="Dorn home"><span aria-hidden="true">{{mark}}</span></a>
       <nav aria-label="Primary">
         <a href="#benchmarks">Benchmarks</a>
         <a href="#install">Install</a>
@@ -51,7 +51,7 @@
     </header>
     <main id="content" tabindex="-1">
       <div class="wrap hero split">
-        <img class="wordmark" src="/dorn-wordmark.svg" width="346" height="128" fetchpriority="high" alt="Dorn">
+        <div class="wordmark">{{wordmark}}</div>
         <div class="intro">
           <h1>A package manager for C and C++</h1>
           <p>Dorn locks dependencies across targets, reuses compatible binaries, and builds from verified source when needed.</p>
@@ -60,6 +60,12 @@
             <a href="https://dorn-project.github.io/docs/">Read the docs</a>
           </div>
         </div>
+        <figure class="example">
+          <figcaption><a href="https://github.com/dorn-project/dorn/tree/main/examples/offline">Offline locking example</a></figcaption>
+          <pre translate="no" tabindex="0" aria-label="Offline locking commands"><code>cd examples/offline
+dorn lock --offline
+dorn lock --offline --locked</code></pre>
+        </figure>
       </div>
 
       <section class="section" aria-labelledby="workflow">
@@ -102,6 +108,7 @@
           </div>
           <figure class="chart">
             <img src="/benchmark.svg" width="{{chartWidth}}" height="{{chartHeight}}" loading="lazy" alt="Horizontal bar charts comparing median wall times. Exact values are in the benchmark table.">
+            <div class="narrow-chart" role="img" aria-label="Horizontal bar charts comparing median wall times. Exact values are in the benchmark table.">{{narrowChart}}</div>
             <figcaption><a href="/benchmark.svg">Open full-size chart</a></figcaption>
           </figure>
         </div>
@@ -116,15 +123,15 @@
           <div class="commands">
             <section>
               <h3>Linux and macOS</h3>
-              <pre><code>curl -fsSL https://github.com/dorn-project/dorn/releases/latest/download/install.sh | sh</code></pre>
+              <pre translate="no" tabindex="0" aria-label="Linux and macOS install command"><code>curl -fsSL https://github.com/dorn-project/dorn/releases/latest/download/install.sh | sh</code></pre>
             </section>
             <section>
               <h3>Windows PowerShell</h3>
-              <pre><code>irm https://github.com/dorn-project/dorn/releases/latest/download/install.ps1 | iex</code></pre>
+              <pre translate="no" tabindex="0" aria-label="Windows PowerShell install command"><code>irm https://github.com/dorn-project/dorn/releases/latest/download/install.ps1 | iex</code></pre>
             </section>
             <section>
               <h3>Build from a checkout</h3>
-              <pre><code>cargo install --path crates/dorn-cli --locked</code></pre>
+              <pre translate="no" tabindex="0" aria-label="Install from checkout command"><code>cargo install --path crates/dorn-cli --locked</code></pre>
               <p class="note">Requires Rust 1.85 or newer. Building C/C++ packages from source also requires a native compiler and the package’s build tools.</p>
             </section>
             <a href="https://github.com/dorn-project/dorn/blob/main/docs/compatibility.md">Tested configurations</a>
@@ -136,7 +143,7 @@
     <footer>
       <div class="wrap split footer">
         <div class="footer-brand">
-          <img src="/dorn-wordmark.svg" width="346" height="128" loading="lazy" alt="Dorn">
+          {{wordmark}}
           <span>MIT or Apache-2.0</span>
         </div>
         <nav aria-label="Project">
