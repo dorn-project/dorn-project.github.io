@@ -42,6 +42,8 @@ test("links, fragments, and generated assets resolve", async ({ page, request })
 for (const [name, width, height, colorScheme] of [
   ["desktop", 1440, 1000, "light"],
   ["mobile", 375, 812, "dark"],
+  ["tablet", 768, 1024, "light"],
+  ["large desktop", 1920, 1080, "dark"],
 ]) {
   test(name + " benchmark content, layout, and accessibility", async ({ page, request }) => {
     await page.setViewportSize({ width, height });
@@ -52,6 +54,7 @@ for (const [name, width, height, colorScheme] of [
     await expect(table.getByRole("rowheader").first()).toHaveText("Dorn");
     for (const cell of await table.getByRole("cell").all()) await expect(cell).toHaveText(/^\d+\.\d{3} s$/);
     const chart = page.getByRole("img", { name: /median wall times/ });
+    await expect(page.getByRole("link", { name: "Open full-size chart" })).toHaveAttribute("href", await chart.getAttribute("src"));
     await chart.scrollIntoViewIfNeeded();
     await expect(chart).toHaveJSProperty("complete", true);
     expect(await chart.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
@@ -62,6 +65,12 @@ for (const [name, width, height, colorScheme] of [
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     await page.keyboard.press("Tab");
     await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("main")).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: "Install Dorn" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/#install$/);
     const scan = await new AxeBuilder({ page }).analyze();
     expect(scan.violations).toEqual([]);
 

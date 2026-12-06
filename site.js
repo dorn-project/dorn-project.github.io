@@ -85,8 +85,8 @@ export function prerender() {
         "dorn-mark.svg": mark,
         "dorn-wordmark.svg": wordmark,
         "inter-license.txt": await readFile(new URL(import.meta.resolve("@fontsource/inter/LICENSE")), "utf8"),
-        "favicon.png": png('<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180"><rect width="180" height="180" rx="36" fill="#e4efab"/><image x="14" y="14" width="152" height="152" href="data:image/svg+xml;base64,' + embedMark + '"/></svg>'),
-        "social.png": png('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#e4efab"/><path d="M48 50H1152V580H48Z M48 405H1152" fill="none" stroke="#18212b" stroke-width="2"/><image x="95" y="104" width="620" height="230" href="data:image/svg+xml;base64,' + embedWordmark + '"/><text x="95" y="505" font-size="43" font-family="sans-serif" font-weight="bold" fill="#18212b">The package manager for C and C++</text></svg>'),
+        "favicon.png": png('<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180"><rect width="180" height="180" fill="#f5f5f3"/><image x="14" y="14" width="152" height="152" href="data:image/svg+xml;base64,' + embedMark + '"/></svg>'),
+        "social.png": png('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#f5f5f3"/><path d="M72 60H1128 M72 570H1128" fill="none" stroke="#bac0c4" stroke-width="2"/><image x="44" y="101" width="520" height="192.25" href="data:image/svg+xml;base64,' + embedWordmark + '"/><text x="542" y="332" font-size="54" font-family="DejaVu Sans, sans-serif" font-weight="bold" fill="#18212b">A package manager<tspan x="542" dy="60">for C and C++</tspan></text></svg>'),
         "robots.txt": "User-agent: *\nAllow: /\nSitemap: " + site + "sitemap.xml\nSitemap: " + site + "docs/sitemap-index.xml\n",
         "sitemap.xml": '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' + site + "</loc></url></urlset>\n",
       };

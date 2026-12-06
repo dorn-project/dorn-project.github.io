@@ -4,6 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f3">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15191d">
     <title>Dorn — The package manager for C and C++</title>
     <meta name="description" content="Dorn is a fast, deterministic package manager for C and C++. Lock dependencies across targets and reuse compatible binaries instead of rebuilding.">
     <link rel="canonical" href="https://dorn-project.github.io/">
@@ -38,113 +40,79 @@
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
-    <header class="top">
-      <div class="wrap bar">
-        <a class="brand" href="/"><img src="/dorn-wordmark.svg" width="346" height="128" alt="Dorn home"></a>
-        <nav aria-label="Primary">
-          <a href="#benchmarks">Benchmarks</a>
-          <a href="#install">Install</a>
-          <a href="https://dorn-project.github.io/docs/">Docs</a>
-        </nav>
-      </div>
+    <header class="wrap top">
+      <a class="brand" href="/" aria-label="Dorn home"><img src="/dorn-mark.svg" width="128" height="128" alt=""></a>
+      <nav aria-label="Primary">
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#install">Install</a>
+        <a href="https://dorn-project.github.io/docs/">Docs</a>
+        <a href="https://github.com/dorn-project/dorn">GitHub</a>
+      </nav>
     </header>
-    <main id="content">
-      <div class="hero wrap">
-        <div class="hero-copy">
-          <p class="mono">Open source / Native toolchains</p>
-          <h1>A package manager for C and C++.</h1>
-          <p>Dorn locks dependencies for multiple targets at once. It reuses compatible binaries when it can and builds from verified sources when it has to.</p>
+    <main id="content" tabindex="-1">
+      <div class="wrap hero split">
+        <img class="wordmark" src="/dorn-wordmark.svg" width="346" height="128" fetchpriority="high" alt="Dorn">
+        <div class="intro">
+          <h1>A package manager for C and C++</h1>
+          <p>Dorn locks dependencies across targets, reuses compatible binaries, and builds from verified source when needed.</p>
           <div class="actions">
             <a class="button" href="#install">Install Dorn</a>
             <a href="https://dorn-project.github.io/docs/">Read the docs</a>
           </div>
         </div>
-        <figure class="diagram">
-          <figcaption class="mono">Fig. 01 / From lockfile to installed libraries</figcaption>
-          <svg viewBox="0 0 410 270" aria-hidden="true" focusable="false">
-            <defs>
-              <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
-                <path d="M16 0H0V16" fill="none" stroke="#87965a" stroke-opacity=".35"/>
-              </pattern>
-              <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M0 0L8 4L0 8Z" fill="#18212b"/>
-              </marker>
-            </defs>
-            <rect width="410" height="270" fill="url(#grid)"/>
-            <g fill="none" stroke="#18212b" stroke-width="1.5">
-              <path d="M205 61V86H103V113" marker-end="url(#arrow)"/>
-              <path d="M205 86H307V113" marker-end="url(#arrow)"/>
-              <path d="M103 153V179H205M307 153V179H205V210" marker-end="url(#arrow)"/>
-            </g>
-            <g fill="#f7f7ef" stroke="#18212b" stroke-width="1.5">
-              <rect x="130" y="21" width="150" height="40"/>
-              <rect x="28" y="113" width="150" height="40"/>
-              <rect x="232" y="113" width="150" height="40"/>
-              <rect x="130" y="210" width="150" height="40" fill="#e4efab"/>
-            </g>
-            <text x="205" y="46">dorn.lock</text>
-            <text x="103" y="138">Reuse binary</text>
-            <text x="307" y="138">Build source</text>
-            <text x="205" y="235">Install prefix</text>
-          </svg>
-          <p class="mono">One lockfile · Linux / macOS / Windows</p>
-        </figure>
       </div>
-      <section class="section" aria-labelledby="features">
-        <div class="wrap">
-          <header class="section-head">
-            <p class="mono">01 / How it works</p>
-            <h2 id="features">Lock once. Rebuild less.</h2>
-          </header>
-          <div class="features">
-            <article>
-              <p class="mono">01.1 / Resolution</p>
-              <h3>Resolve quickly</h3>
-              <p>Dorn looks for valid versions that lower rebuild cost and let you reuse more compatible binaries. If its search runs out of time before proving optimality, it uses the best valid solution it found.</p>
-            </article>
-            <article>
-              <p class="mono">01.2 / Reproducibility</p>
+
+      <section class="section" aria-labelledby="workflow">
+        <div class="wrap split">
+          <h2 id="workflow">How Dorn works</h2>
+          <ol class="workflow">
+            <li>
+              <h3>Resolve dependencies</h3>
+              <p>Dorn looks for versions that reduce rebuild cost and increase binary reuse. If the search runs out of time, it uses the best valid solution it found.</p>
+            </li>
+            <li>
               <h3>Commit one lockfile</h3>
-              <p>Pin dependencies and Git registry revisions for all declared targets in one lockfile. Replay installs offline once the inputs are cached.</p>
-            </article>
-            <article>
-              <p class="mono">01.3 / Build systems</p>
-              <h3>Keep your build tools</h3>
-              <p>Reuse binaries that match the target ABI and build inputs, or build from verified source with CMake, Meson, Autotools, MSBuild, or a Dorn recipe.</p>
-            </article>
-          </div>
+              <p><code>dorn.lock</code> pins dependencies and Git registry revisions across your declared targets. Replay installs offline once the inputs are cached.</p>
+            </li>
+            <li>
+              <h3>Install for your target</h3>
+              <p>Dorn reuses binaries that match the target ABI and build inputs. Otherwise it builds from verified source with CMake, Meson, Autotools, MSBuild, or a Dorn recipe.</p>
+            </li>
+          </ol>
         </div>
       </section>
-      <section class="section bench" aria-labelledby="benchmarks">
-        <div class="wrap">
-          <header class="section-head">
-            <p class="mono">02 / Measured performance</p>
-            <h2 id="benchmarks">Resolution, builds, and cache reuse.</h2>
-            <p>Production CLI measurements for Dorn, Conan, vcpkg, and Spack on Linux x86-64. These are results for these fixtures, not forecasts for every project.</p>
-          </header>
-          <div class="bench-grid">
-            <figure class="chart">
-              <img src="/benchmark.svg" width="{{chartWidth}}" height="{{chartHeight}}" loading="lazy" alt="Comparison of median wall times. Exact values are in the adjacent table.">
-            </figure>
-            <div>
+
+      <section class="section benchmarks" aria-labelledby="benchmarks">
+        <div class="wrap split">
+          <div class="bench-notes">
+            <h2 id="benchmarks">Benchmark results</h2>
+            <p>Production CLI measurements for Dorn, Conan, vcpkg, and Spack on Linux x86-64.</p>
+            <div class="measurements">
               <table>
                 <caption>Median wall time, seconds</caption>
                 <thead><tr><th scope="col">Tool</th><th scope="col">Resolve</th><th scope="col">Cold build</th><th scope="col">Cache reuse</th></tr></thead>
                 <tbody>{{rows}}</tbody>
               </table>
               <p class="note">Resolution: 64-package lower-only graph, {{resolveTrials}} trials. Cold build and cache reuse: zlib, fmt, and LZ4, {{buildTrials}} trials. Build and cache phases differ by tool.</p>
-              <p class="note"><a href="{{report}}">Methodology and reproduction</a> · <a href="{{samples}}">Raw benchmark samples</a></p>
+              <ul class="resource-links">
+                <li><a href="{{report}}">Methodology and reproduction</a></li>
+                <li><a href="{{samples}}">Raw benchmark samples</a></li>
+              </ul>
             </div>
           </div>
+          <figure class="chart">
+            <img src="/benchmark.svg" width="{{chartWidth}}" height="{{chartHeight}}" loading="lazy" alt="Horizontal bar charts comparing median wall times. Exact values are in the benchmark table.">
+            <figcaption><a href="/benchmark.svg">Open full-size chart</a></figcaption>
+          </figure>
         </div>
       </section>
-      <section class="section" aria-labelledby="install">
-        <div class="wrap">
-          <header class="section-head">
-            <p class="mono">03 / Installation</p>
-            <h2 id="install">Install Dorn.</h2>
-            <p>The 0.1.0 release targets x64 and ARM64 on Linux, macOS, and Windows. The installers use prebuilt binaries from <a href="https://github.com/dorn-project/dorn/releases">GitHub Releases</a>; no Rust toolchain is needed. These commands become available when the first release is published.</p>
-          </header>
+
+      <section class="section installation" aria-labelledby="install">
+        <div class="wrap split">
+          <div class="install-notes">
+            <h2 id="install">Install Dorn</h2>
+            <p>Prebuilt binaries for Linux, macOS, and Windows (x64 and ARM64) do not need Rust. The installers require a published <a href="https://github.com/dorn-project/dorn/releases">GitHub release</a>.</p>
+          </div>
           <div class="commands">
             <section>
               <h3>Linux and macOS</h3>
@@ -154,15 +122,28 @@
               <h3>Windows PowerShell</h3>
               <pre><code>irm https://github.com/dorn-project/dorn/releases/latest/download/install.ps1 | iex</code></pre>
             </section>
+            <section>
+              <h3>Build from a checkout</h3>
+              <pre><code>cargo install --path crates/dorn-cli --locked</code></pre>
+              <p class="note">Requires Rust 1.85 or newer. Building C/C++ packages from source also requires a native compiler and the package’s build tools.</p>
+            </section>
+            <a href="https://github.com/dorn-project/dorn/blob/main/docs/compatibility.md">Tested configurations</a>
           </div>
-          <p class="note">Building dependencies from source still requires a C/C++ toolchain and the package’s build tools. See the <a href="https://github.com/dorn-project/dorn/blob/main/docs/compatibility.md">tested configurations</a> and <a href="https://dorn-project.github.io/docs/">Dorn documentation</a>.</p>
         </div>
       </section>
     </main>
+
     <footer>
-      <div class="wrap bar">
-        <div><img src="/dorn-mark.svg" width="128" height="128" alt=""> <strong>Dorn</strong> <span>MIT or Apache-2.0</span></div>
-        <div><a href="https://github.com/dorn-project/dorn">Source code</a><a href="https://github.com/dorn-project/registry">Package registry</a></div>
+      <div class="wrap split footer">
+        <div class="footer-brand">
+          <img src="/dorn-wordmark.svg" width="346" height="128" loading="lazy" alt="Dorn">
+          <span>MIT or Apache-2.0</span>
+        </div>
+        <nav aria-label="Project">
+          <a href="https://dorn-project.github.io/docs/">Docs</a>
+          <a href="https://github.com/dorn-project/dorn">Source code</a>
+          <a href="https://github.com/dorn-project/registry">Package registry</a>
+        </nav>
       </div>
     </footer>
   </body>
