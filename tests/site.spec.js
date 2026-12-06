@@ -2,6 +2,13 @@ import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+test("robots.txt lists the website and documentation sitemaps", async ({ request }) => {
+  const response = await request.get("/robots.txt");
+  expect(await response.text()).toContain(
+    "Sitemap: https://dorn-project.github.io/sitemap.xml\nSitemap: https://dorn-project.github.io/docs/sitemap-index.xml\n",
+  );
+});
+
 test("links, fragments, and generated assets resolve", async ({ page, request }) => {
   await page.goto("/");
   const links = await page.locator("a[href], link[href], img[src], meta[property='og:image']").evaluateAll(
