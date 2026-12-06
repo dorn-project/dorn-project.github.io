@@ -43,7 +43,7 @@ for (const [name, width, height, colorScheme] of [
   ["desktop", 1440, 1000, "light"],
   ["mobile", 375, 812, "dark"],
 ]) {
-  test(name + " benchmark content, layout, and accessibility", async ({ page }) => {
+  test(name + " benchmark content, layout, and accessibility", async ({ page, request }) => {
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ colorScheme });
     await page.goto("/");
@@ -55,6 +55,10 @@ for (const [name, width, height, colorScheme] of [
     await chart.scrollIntoViewIfNeeded();
     await expect(chart).toHaveJSProperty("complete", true);
     expect(await chart.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+    const image = await request.get(await chart.getAttribute("src"));
+    const [, widthFromSvg, heightFromSvg] = (await image.text()).match(/\bviewBox="0 0 (\d+) (\d+)"/);
+    await expect(chart).toHaveAttribute("width", widthFromSvg);
+    await expect(chart).toHaveAttribute("height", heightFromSvg);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     await page.keyboard.press("Tab");
     await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
