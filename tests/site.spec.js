@@ -83,6 +83,17 @@ for (const [name, width, height, colorScheme] of [
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ colorScheme });
     await page.goto("/");
+    const example = page.getByRole("region", { name: "Offline locking example", exact: true });
+    await expect(example).toBeVisible();
+    expect(await example.evaluate((pre) => pre.scrollWidth - pre.clientWidth)).toBe(0);
+    for (const heading of ["Linux and macOS", "Windows PowerShell", "Build from a checkout"]) {
+      const command = page.getByRole("region", { name: heading, exact: true });
+      await expect(command).toBeVisible();
+      if (name === "mobile" || heading === "Build from a checkout") {
+        const overflow = await command.evaluate((pre) => pre.scrollWidth > pre.clientWidth);
+        expect(overflow).toBe(name === "mobile");
+      }
+    }
     const table = page.getByRole("table", { name: "Median wall time, seconds" });
     await expect(table.getByRole("row")).toHaveCount(5);
     await expect(table.getByRole("rowheader").first()).toHaveText("Dorn");
@@ -110,6 +121,7 @@ for (const [name, width, height, colorScheme] of [
     await expect(page).toHaveURL(/#install$/);
     const scan = await new AxeBuilder({ page }).analyze();
     expect(scan.violations).toEqual([]);
+    expect(scan.incomplete.filter(({ id }) => id === "aria-prohibited-attr")).toEqual([]);
 
     if (process.env.SCREENSHOT_DIR) {
       await page.evaluate(() => document.activeElement.blur());

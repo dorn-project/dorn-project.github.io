@@ -61,8 +61,8 @@
           </div>
         </div>
         <figure class="example">
-          <figcaption><a href="https://github.com/dorn-project/dorn/tree/main/examples/offline">Offline locking example</a></figcaption>
-          <pre translate="no" tabindex="0" aria-label="Offline locking commands"><code>cd examples/offline
+          <figcaption id="offline-example">Offline locking example</figcaption>
+          <pre translate="no" tabindex="0" role="region" aria-labelledby="offline-example"><code>cd examples/offline
 dorn lock --offline
 dorn lock --offline --locked</code></pre>
         </figure>
@@ -71,7 +71,7 @@ dorn lock --offline --locked</code></pre>
       <section class="section workflow-section" aria-labelledby="workflow">
         <div class="wrap">
           <h2 id="workflow">How Dorn works</h2>
-          <ol class="workflow">
+          <ol class="workflow" role="list">
             <li>
               <div class="split">
                 <h3>Resolve dependencies</h3>
@@ -128,16 +128,16 @@ dorn lock --offline --locked</code></pre>
           </div>
           <div class="commands">
             <section>
-              <h3>Linux and macOS</h3>
-              <pre translate="no" tabindex="0" aria-label="Linux and macOS install command"><code>curl -fsSL https://github.com/dorn-project/dorn/releases/latest/download/install.sh | sh</code></pre>
+              <h3 id="install-unix">Linux and macOS</h3>
+              <pre translate="no" tabindex="0" role="region" aria-labelledby="install-unix"><code>curl -fsSL https://github.com/dorn-project/dorn/releases/latest/download/install.sh | sh</code></pre>
             </section>
             <section>
-              <h3>Windows PowerShell</h3>
-              <pre translate="no" tabindex="0" aria-label="Windows PowerShell install command"><code>irm https://github.com/dorn-project/dorn/releases/latest/download/install.ps1 | iex</code></pre>
+              <h3 id="install-windows">Windows PowerShell</h3>
+              <pre translate="no" tabindex="0" role="region" aria-labelledby="install-windows"><code>irm https://github.com/dorn-project/dorn/releases/latest/download/install.ps1 | iex</code></pre>
             </section>
             <section>
-              <h3>Build from a checkout</h3>
-              <pre translate="no" tabindex="0" aria-label="Install from checkout command"><code>cargo install --path crates/dorn-cli --locked</code></pre>
+              <h3 id="install-source">Build from a checkout</h3>
+              <pre translate="no" tabindex="0" role="region" aria-labelledby="install-source"><code>cargo install --path crates/dorn-cli --locked</code></pre>
               <p class="note">Requires Rust 1.85 or newer. Building C/C++ packages from source also requires a native compiler and the package’s build tools.</p>
             </section>
             <a href="https://github.com/dorn-project/dorn/blob/main/docs/compatibility.md">Tested configurations</a>
