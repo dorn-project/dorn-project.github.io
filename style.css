@@ -1,3 +1,5 @@
+@import "@fontsource/inter/latin-500.css";
+
 * { box-sizing: border-box; }
 
 :root {
@@ -81,7 +83,8 @@ figure { margin: 0; }
 .bench-grid { display: grid; grid-template-columns: 1.08fr 1fr; gap: clamp(1rem, 4vw, 3.5rem); align-items: center; }
 .chart { border: 1px solid var(--line); background: var(--paper); padding: clamp(.4rem, 2vw, 1.4rem); }
 .chart img { width: 100%; }
-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+table { border-collapse: collapse; width: 100%; }
+td { font-family: Inter, system-ui, sans-serif; font-weight: 500; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
 caption { font-weight: 700; text-align: left; padding-bottom: .6rem; }
 th, td { padding: .65rem min(1.1vw, .6rem); border-bottom: 1px solid var(--line); text-align: right; }
 thead th { border-top: 1px solid var(--line); font-size: .82rem; }

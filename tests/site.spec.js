@@ -50,7 +50,7 @@ for (const [name, width, height, colorScheme] of [
     const table = page.getByRole("table", { name: "Median wall time, seconds" });
     await expect(table.getByRole("row")).toHaveCount(5);
     await expect(table.getByRole("rowheader").first()).toHaveText("Dorn");
-    for (const cell of await table.getByRole("cell").all()) await expect(cell).toHaveText(/^\d+\.\d{3}$/);
+    for (const cell of await table.getByRole("cell").all()) await expect(cell).toHaveText(/^\d+\.\d{3} s$/);
     const chart = page.getByRole("img", { name: /median wall times/ });
     await chart.scrollIntoViewIfNeeded();
     await expect(chart).toHaveJSProperty("complete", true);
