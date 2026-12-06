@@ -81,7 +81,7 @@ nav a:hover { text-decoration: underline; }
   padding-block: clamp(3rem, 7.2vw, 7rem) clamp(3rem, 5.5vw, 6rem);
 }
 .wordmark { grid-area: wordmark; width: 105%; max-width: none; margin-inline-start: -5%; }
-.intro { grid-area: intro; padding-top: clamp(.75rem, 1.4vw, 1.5rem); }
+.intro { grid-area: intro; padding-top: clamp(.8125rem, 2.15vw - .22rem, 1.625rem); }
 h1 { font-size: clamp(var(--text-2xl), 6.2vw, var(--text-3xl)); }
 .intro p { margin-top: 1.45rem; font-size: clamp(1.05rem, 1.65vw, var(--text-md)); max-width: 36ch; color: var(--muted); }
 .example { grid-area: example; width: min(100%, 24rem); }
