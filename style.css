@@ -78,7 +78,7 @@ nav a:hover { text-decoration: underline; }
   grid-template-rows: auto 1fr;
   align-items: start;
   row-gap: clamp(1.5rem, 3vw, 3rem);
-  padding-block: clamp(3rem, 7.2vw, 7rem) clamp(4rem, 8vw, 8rem);
+  padding-block: clamp(3rem, 7.2vw, 7rem) clamp(3rem, 5.5vw, 6rem);
 }
 .wordmark { grid-area: wordmark; width: 105%; max-width: none; margin-inline-start: -5%; }
 .intro { grid-area: intro; padding-top: clamp(2rem, 7vw, 7rem); }
@@ -94,14 +94,19 @@ h1 { font-size: clamp(var(--text-2xl), 6.2vw, var(--text-3xl)); }
 
 .section { border-top: 1px solid var(--rule); padding-block: clamp(2.75rem, 7.2vw, 6rem); }
 .section h2 + p { margin-top: 1.1rem; max-width: 40ch; color: var(--muted); }
-.workflow { margin: 0; padding: 0; list-style: decimal-leading-zero inside; border-top: 1px solid var(--rule); }
-.workflow li { padding-block: 1.25rem 1.5rem; border-bottom: 1px solid var(--rule); }
+.workflow-section { padding-block: clamp(2.75rem, 6vw, 5rem); }
+.workflow-section h2 { max-width: none; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.workflow { margin: 0; padding: 0 0 0 1.75rem; list-style: decimal-leading-zero; border-block: 1px solid var(--rule); }
+.workflow li { padding-block: 1.15rem; }
+.workflow li + li { border-top: 1px solid var(--rule); }
 .workflow li::marker { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
-.workflow h3 { display: inline; margin-inline-start: .65rem; }
-.workflow p { max-width: 57ch; margin: .5rem 0 0 2.15rem; color: var(--muted); }
+.workflow .split { row-gap: .45rem; align-items: baseline; }
+.workflow p { max-width: 57ch; color: var(--muted); }
 
 .benchmarks { background: var(--wash); }
-.measurements { margin-top: 2.25rem; max-width: 32rem; }
+.benchmarks .split { grid-template-areas: "notes chart" "table chart"; grid-template-rows: auto 1fr; row-gap: 2.25rem; }
+.bench-notes { grid-area: notes; }
+.measurements { grid-area: table; max-width: 32rem; }
 table { border-collapse: collapse; width: 100%; font-size: .875rem; }
 caption { font-weight: 600; text-align: left; padding-bottom: .65rem; }
 th, td { border-bottom: 1px solid var(--rule); padding: .65rem .25rem; text-align: right; }
@@ -112,7 +117,7 @@ td { font-weight: 500; font-variant-numeric: tabular-nums lining-nums; white-spa
 .note { margin-top: 1rem; color: var(--muted); font-size: .9rem; }
 .resource-links { list-style: none; padding: 0; margin: .75rem 0 0; }
 .resource-links a, .commands > a, figcaption a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .9rem; }
-.chart { align-self: start; border: 1px solid var(--rule); background: var(--chart); }
+.chart { grid-area: chart; align-self: start; border: 1px solid var(--rule); background: var(--chart); }
 .chart img { width: 100%; }
 .chart figcaption { padding-inline: clamp(.75rem, 2vw, 1.5rem); border-top: 1px solid var(--rule); }
 .narrow-chart { display: none; }
@@ -131,6 +136,7 @@ footer { border-top: 1px solid var(--rule); }
 
 @media (max-width: 61rem) {
   .benchmarks .split, .installation .split { grid-template-columns: minmax(0, 1fr); }
+  .benchmarks .split { grid-template-areas: "notes" "chart" "table"; grid-template-rows: auto; row-gap: 1.5rem; }
   .chart { width: min(100%, 45rem); }
   h2 { max-width: none; }
 }
@@ -171,6 +177,4 @@ footer { border-top: 1px solid var(--rule); }
   .top { gap: 0 .5rem; }
   nav { gap: 0 .75rem; }
   nav a { font-size: var(--text-sm); }
-  .workflow h3 { margin-inline-start: .4rem; }
-  .workflow p { margin-inline-start: 1.88rem; }
 }

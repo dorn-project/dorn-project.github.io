@@ -68,21 +68,27 @@ dorn lock --offline --locked</code></pre>
         </figure>
       </div>
 
-      <section class="section" aria-labelledby="workflow">
-        <div class="wrap split">
+      <section class="section workflow-section" aria-labelledby="workflow">
+        <div class="wrap">
           <h2 id="workflow">How Dorn works</h2>
           <ol class="workflow">
             <li>
-              <h3>Resolve dependencies</h3>
-              <p>Dorn looks for versions that reduce rebuild cost and increase binary reuse. If the search runs out of time, it uses the best valid solution it found.</p>
+              <div class="split">
+                <h3>Resolve dependencies</h3>
+                <p>Dorn looks for versions that reduce rebuild cost and increase binary reuse. If the search runs out of time, it uses the best valid solution it found.</p>
+              </div>
             </li>
             <li>
-              <h3>Commit one lockfile</h3>
-              <p><code>dorn.lock</code> pins dependencies and Git registry revisions across your declared targets. Replay installs offline once the inputs are cached.</p>
+              <div class="split">
+                <h3>Commit one lockfile</h3>
+                <p><code>dorn.lock</code> pins dependencies and Git registry revisions across your declared targets. Replay installs offline once the inputs are cached.</p>
+              </div>
             </li>
             <li>
-              <h3>Install for your target</h3>
-              <p>Dorn reuses binaries that match the target ABI and build inputs. Otherwise it builds from verified source with CMake, Meson, Autotools, MSBuild, or a Dorn recipe.</p>
+              <div class="split">
+                <h3>Install for your target</h3>
+                <p>Dorn reuses binaries that match the target ABI and build inputs. Otherwise it builds from verified source with CMake, Meson, Autotools, MSBuild, or a Dorn recipe.</p>
+              </div>
             </li>
           </ol>
         </div>
@@ -93,24 +99,24 @@ dorn lock --offline --locked</code></pre>
           <div class="bench-notes">
             <h2 id="benchmarks">Benchmark results</h2>
             <p>Production CLI measurements for Dorn, Conan, vcpkg, and Spack on Linux x86-64.</p>
-            <div class="measurements">
-              <table>
-                <caption>Median wall time, seconds</caption>
-                <thead><tr><th scope="col">Tool</th><th scope="col">Resolve</th><th scope="col">Cold build</th><th scope="col">Cache reuse</th></tr></thead>
-                <tbody>{{rows}}</tbody>
-              </table>
-              <p class="note">Resolution: 64-package lower-only graph, {{resolveTrials}} trials. Cold build and cache reuse: zlib, fmt, and LZ4, {{buildTrials}} trials. Build and cache phases differ by tool.</p>
-              <ul class="resource-links">
-                <li><a href="{{report}}">Methodology and reproduction</a></li>
-                <li><a href="{{samples}}">Raw benchmark samples</a></li>
-              </ul>
-            </div>
           </div>
           <figure class="chart">
             <img src="/benchmark.svg" width="{{chartWidth}}" height="{{chartHeight}}" loading="lazy" alt="Horizontal bar charts comparing median wall times. Exact values are in the benchmark table.">
             <div class="narrow-chart" role="img" aria-label="Horizontal bar charts comparing median wall times. Exact values are in the benchmark table.">{{narrowChart}}</div>
             <figcaption><a href="/benchmark.svg">Open full-size chart</a></figcaption>
           </figure>
+          <div class="measurements">
+            <table>
+              <caption>Median wall time, seconds</caption>
+              <thead><tr><th scope="col">Tool</th><th scope="col">Resolve</th><th scope="col">Cold build</th><th scope="col">Cache reuse</th></tr></thead>
+              <tbody>{{rows}}</tbody>
+            </table>
+            <p class="note">Resolution: 64-package lower-only graph, {{resolveTrials}} trials. Cold build and cache reuse: zlib, fmt, and LZ4, {{buildTrials}} trials. Build and cache phases differ by tool.</p>
+            <ul class="resource-links">
+              <li><a href="{{report}}">Methodology and reproduction</a></li>
+              <li><a href="{{samples}}">Raw benchmark samples</a></li>
+            </ul>
+          </div>
         </div>
       </section>
 
