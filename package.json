@@ -1,0 +1,20 @@
+{
+  "name": "dorn-website",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^24.11.0"
+  },
+  "scripts": {
+    "build": "vp build",
+    "preview": "vp preview",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource/inter": "^5.3.1",
+    "@playwright/test": "^1.65.2",
+    "@resvg/resvg-js": "^2.6.2",
+    "vite-plus": "1.9.0"
+  }
+}
