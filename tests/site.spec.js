@@ -86,6 +86,7 @@ for (const [name, width, height, colorScheme] of [
     const example = page.getByRole("region", { name: "Offline locking example", exact: true });
     await expect(example).toBeVisible();
     expect(await example.evaluate((pre) => pre.scrollWidth - pre.clientWidth)).toBe(0);
+    await expect(page.getByRole("region", { name: "Homebrew", exact: true })).toHaveText("brew install dorn-project/tap/dorn");
     for (const heading of ["Linux and macOS", "Windows PowerShell", "Build from a checkout"]) {
       const command = page.getByRole("region", { name: heading, exact: true });
       await expect(command).toBeVisible();

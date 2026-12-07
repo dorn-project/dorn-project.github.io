@@ -34,7 +34,7 @@
         "operatingSystem": ["Linux", "macOS", "Windows"],
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0" },
-        "downloadUrl": "https://github.com/dorn-project/dorn/releases"
+        "downloadUrl": "https://github.com/dorn-project/dorn/releases/latest"
       }
     </script>
   </head>
@@ -124,7 +124,7 @@ dorn lock --offline --locked</code></pre>
         <div class="wrap split">
           <div class="install-notes">
             <h2 id="install">Install Dorn</h2>
-            <p>Prebuilt binaries for Linux, macOS, and Windows (x64 and ARM64) do not need Rust. The installers require a published <a href="https://github.com/dorn-project/dorn/releases">GitHub release</a>.</p>
+            <p>Download prebuilt binaries for Linux, macOS, and Windows (x64 and ARM64) from the <a href="https://github.com/dorn-project/dorn/releases/latest">latest release</a>. No Rust toolchain needed.</p>
           </div>
           <div class="commands">
             <section>
@@ -136,11 +136,16 @@ dorn lock --offline --locked</code></pre>
               <pre translate="no" tabindex="0" role="region" aria-labelledby="install-windows"><code>irm https://github.com/dorn-project/dorn/releases/latest/download/install.ps1 | iex</code></pre>
             </section>
             <section>
+              <h3 id="install-homebrew">Homebrew</h3>
+              <pre translate="no" tabindex="0" role="region" aria-labelledby="install-homebrew"><code>brew install dorn-project/tap/dorn</code></pre>
+            </section>
+            <section>
               <h3 id="install-source">Build from a checkout</h3>
               <pre translate="no" tabindex="0" role="region" aria-labelledby="install-source"><code>cargo install --path crates/dorn-cli --locked</code></pre>
               <p class="note">Requires Rust 1.85 or newer. Building C/C++ packages from source also requires a native compiler and the package’s build tools.</p>
             </section>
-            <a href="https://github.com/dorn-project/dorn/blob/main/docs/compatibility.md">Tested configurations</a>
+            <a href="https://dorn-project.github.io/docs/getting-started/installation/">Installation guide</a>
+            <a href="https://dorn-project.github.io/docs/getting-started/platforms/">Platforms and toolchains</a>
           </div>
         </div>
       </section>
