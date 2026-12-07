@@ -93,7 +93,7 @@ export function prerender() {
         chartHeight,
         resolveTrials: String(resolve.repeat),
         buildTrials: String(build.repeat),
-        report: upstream + "/blob/" + revision + "/docs/benchmarks.md",
+        report: upstream + "/blob/" + revision + "/docs/performance/benchmarks.md",
         samples: upstream + "/blob/" + revision + "/" + dataset,
       };
 
